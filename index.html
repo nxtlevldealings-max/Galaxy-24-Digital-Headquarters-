@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galaxy 24 HQ</title>
+  <title>Galaxy 24 HQ — Digital Command Center</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #273549;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent: #38bdf8;
-      --accent-secondary: #818cf8;
-      --border: #334155;
+      --bg: #050507;
+      --surface: #121216;
+      --surface-hover: #1c1c22;
+      --gold: #FFD700;
+      --gold-dim: rgba(255, 215, 0, 0.15);
+      --orange: #FF6600;
+      --text: #FFFFFF;
+      --muted: #A1A1AA;
+      --border: #27272A;
     }
 
     * {
@@ -25,67 +26,142 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      color: var(--text-primary);
-      padding: 20px 16px;
+      color: var(--text);
+      padding: 24px 16px 48px;
       line-height: 1.5;
+      min-height: 100vh;
     }
 
     .container {
-      max-width: 640px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
+      padding: 28px 20px;
       margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(145deg, #141418 0%, #09090b 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--gold), var(--orange));
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
     header h1 {
-      font-size: 1.75rem;
+      font-size: 2rem;
+      font-weight: 800;
       letter-spacing: 0.5px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #FFFFFF;
+    }
+
+    header h1 span {
+      color: var(--gold);
     }
 
     header p {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .stat-box .label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
     }
 
     .card {
-      background-color: var(--surface);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 16px;
       overflow: hidden;
-      transition: border-color 0.2s ease;
     }
 
     .card-header {
-      padding: 16px;
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
       user-select: none;
+      transition: background 0.15s ease;
     }
 
     .card-header:hover {
-      background-color: var(--surface-hover);
+      background: var(--surface-hover);
     }
 
-    .card-header h2 {
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title h2 {
       font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill {
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--text-primary);
+      color: var(--bg);
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .toggle-icon {
-      color: var(--accent);
+      color: var(--gold);
       font-size: 1.2rem;
       font-weight: bold;
       transition: transform 0.2s ease;
@@ -96,7 +172,7 @@
     }
 
     .card-body {
-      padding: 0 16px 16px 16px;
+      padding: 0 20px 20px;
       border-top: 1px solid var(--border);
     }
 
@@ -104,27 +180,201 @@
       display: none;
     }
 
-    ul {
+    .item-list {
       list-style: none;
-      margin-top: 12px;
-    }
-
-    li {
-      padding: 10px 12px;
-      background-color: rgba(15, 23, 42, 0.5);
-      border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
+      margin-top: 14px;
+      display: grid;
       gap: 10px;
     }
 
-    li:last-child {
-      margin-bottom: 0;
+    .item {
+      background: #09090b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+    .item-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+    }
+
+    .item-info span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--orange);
+      border: 1px solid rgba(255, 102, 0, 0.4);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Galaxy 24 Records</div>
+      <h1>Galaxy 24 <span>HQ</span></h1>
+      <p>Digital Command Center &amp; TSGU Hub</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="num">4</div>
+        <div class="label">Core Quartet</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">3</div>
+        <div class="label">Command Modules</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">LIVE</div>
+        <div class="label">Status</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <h2>Artist Roster</h2>
+          <span class="pill">5</span>
+        </div>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li class="item">
+            <div class="item-info">
+              <strong>Orion Tha Hunter</strong>
+              <span>Manifestation #1 • Core Quartet</span>
+            </div>
+            <span class="tag">Active</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Vixen Tha Siren</strong>
+              <span>Manifestation #2 • Core Quartet</span>
+            </div>
+            <span class="tag">Active</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Damien Tha Spirit</strong>
+              <span>Manifestation #3 • Core Quartet</span>
+            </div>
+            <span class="tag">Active</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Persona Tha Guide</strong>
+              <span>Manifestation #4 • Core Quartet</span>
+            </div>
+            <span class="tag">Active</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Angels of Zion (AOZ)</strong>
+              <span>Choir • Gospel / Praise &amp; Worship</span>
+            </div>
+            <span class="tag">Roster</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <h2>Studio Operations</h2>
+          <span class="pill">2</span>
+        </div>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li class="item">
+            <div class="item-info">
+              <strong>Audio Distribution</strong>
+              <span>Release pipeline &amp; streaming prep</span>
+            </div>
+            <span class="tag">Ops</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>MP3 Scanning &amp; Auto-Tagging</strong>
+              <span>Track cataloging &amp; AOZ classification</span>
+            </div>
+            <span class="tag">Queue</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <h2>Content &amp; Lore</h2>
+          <span class="pill">3</span>
+        </div>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li class="item">
+            <div class="item-info">
+              <strong>TSGU Narrative Bible</strong>
+              <span>Tha Sovereign Galaxy • Apex Orb</span>
+            </div>
+            <span class="tag">Lore</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Creator Workflows</strong>
+              <span>Suno • Google Flow • Lyria</span>
+            </div>
+            <span class="tag">Studio</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Brand Publishing</strong>
+              <span>Galaxy 24 Records assets &amp; scripts</span>
+            </div>
+            <span class="tag">Media</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      Galaxy 24 Digital Headquarters • All Rights Reserved
+    </footer>
+  </div>
+
+  <script>
+    function toggleCard(header) {
+      header.parentElement.classList.toggle('collapsed');
+    }
+  </script>
+</body>
+</html>

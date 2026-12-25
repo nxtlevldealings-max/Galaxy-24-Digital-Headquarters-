@@ -56,4 +56,75 @@
       margin-top: 4px;
     }
 
-    .
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .card-header {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-header:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .card-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .toggle-icon {
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    .card.collapsed .toggle-icon {
+      transform: rotate(-90deg);
+    }
+
+    .card-body {
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card.collapsed .card-body {
+      display: none;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    li {
+      padding: 10px 12px;
+      background-color: rgba(15, 23, 42, 0.5);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;

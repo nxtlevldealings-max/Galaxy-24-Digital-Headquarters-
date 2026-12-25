@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galaxy 24 HQ — Digital Command Center</title>
+  <title>Galaxy 24 Studios — Digital Command Center</title>
   <style>
     :root {
       --bg: #050507;
-      --surface: #121216;
-      --surface-hover: #1c1c22;
+      --surface: #111115;
+      --surface-hover: #1b1b22;
       --gold: #FFD700;
-      --gold-dim: rgba(255, 215, 0, 0.15);
+      --gold-dim: rgba(255, 215, 0, 0.14);
       --orange: #FF6600;
       --text: #FFFFFF;
       --muted: #A1A1AA;
@@ -27,21 +27,21 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      padding: 24px 16px 48px;
+      padding: 24px 16px 56px;
       line-height: 1.5;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
-      padding: 28px 20px;
+      padding: 34px 20px;
       margin-bottom: 24px;
-      background: linear-gradient(145deg, #141418 0%, #09090b 100%);
+      background: linear-gradient(145deg, #16161c 0%, #09090b 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
       position: relative;
@@ -62,17 +62,17 @@
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--gold);
       background: var(--gold-dim);
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
     header h1 {
-      font-size: 2rem;
+      font-size: 2.2rem;
       font-weight: 800;
       letter-spacing: 0.5px;
       color: #FFFFFF;
@@ -90,9 +90,15 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
       margin-bottom: 24px;
+    }
+
+    @media (max-width: 560px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .stat-box {
@@ -104,17 +110,40 @@
     }
 
     .stat-box .num {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--gold);
     }
 
     .stat-box .label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
       margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      justify-content: flex-end;
+    }
+
+    .ctrl-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .card {
@@ -146,14 +175,14 @@
     }
 
     .card-title h2 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .pill {
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--bg);
       background: var(--gold);
       padding: 2px 8px;
@@ -206,7 +235,7 @@
 
     .item-info span {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -217,15 +246,46 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--orange);
-      border: 1px solid rgba(255, 102, 0, 0.4);
+      border: 1px solid rgba(255, 102, 0, 0.45);
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
     }
 
+    .tag-gold {
+      color: var(--gold);
+      border-color: rgba(255, 215, 0, 0.45);
+    }
+
+    .grid-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .link-btn {
+      display: block;
+      text-decoration: none;
+      background: #09090b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .link-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
     footer {
       text-align: center;
-      margin-top: 28px;
+      margin-top: 30px;
       font-size: 0.8rem;
       color: var(--muted);
     }
@@ -234,31 +294,41 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">Galaxy 24 Records</div>
-      <h1>Galaxy 24 <span>HQ</span></h1>
-      <p>Digital Command Center &amp; TSGU Hub</p>
+      <div class="badge">Ananias Enterprises, Inc.</div>
+      <h1>Galaxy 24 <span>Studios</span></h1>
+      <p>Content • Productions • Music • Publishing • Command Center</p>
     </header>
 
     <div class="stats">
       <div class="stat-box">
         <div class="num">4</div>
-        <div class="label">Core Quartet</div>
+        <div class="label">Core Sections</div>
       </div>
       <div class="stat-box">
         <div class="num">3</div>
-        <div class="label">Command Modules</div>
+        <div class="label">Suno Profiles</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">AEI</div>
+        <div class="label">Parent Group</div>
       </div>
       <div class="stat-box">
         <div class="num">LIVE</div>
-        <div class="label">Status</div>
+        <div class="label">HQ Status</div>
       </div>
     </div>
 
+    <div class="controls">
+      <button class="ctrl-btn" onclick="expandAll()">Expand All</button>
+      <button class="ctrl-btn" onclick="collapseAll()">Collapse All</button>
+    </div>
+
+    <!-- SECTION 1: CONTENT -->
     <div class="card">
       <div class="card-header" onclick="toggleCard(this)">
         <div class="card-title">
-          <h2>Artist Roster</h2>
-          <span class="pill">5</span>
+          <h2>Content &amp; Media</h2>
+          <span class="pill">4</span>
         </div>
         <span class="toggle-icon">▾</span>
       </div>
@@ -266,36 +336,120 @@
         <ul class="item-list">
           <li class="item">
             <div class="item-info">
-              <strong>Orion Tha Hunter</strong>
-              <span>Manifestation #1 • Core Quartet</span>
+              <strong>The Real Recovery Podcast</strong>
+              <span>Hosted by B.A. Carper Jr. • Ep. 1: His Story — The Man Beneath the Survival (Jan 21, 2027)</span>
             </div>
-            <span class="tag">Active</span>
+            <span class="tag tag-gold">Podcast</span>
           </li>
           <li class="item">
             <div class="item-info">
-              <strong>Vixen Tha Siren</strong>
-              <span>Manifestation #2 • Core Quartet</span>
+              <strong>The Architecture of Mastery</strong>
+              <span>Personal book concept, cover design &amp; publishing pipeline</span>
             </div>
-            <span class="tag">Active</span>
+            <span class="tag">Book</span>
           </li>
           <li class="item">
             <div class="item-info">
-              <strong>Damien Tha Spirit</strong>
-              <span>Manifestation #3 • Core Quartet</span>
+              <strong>Scripts, Bibles &amp; Written IP</strong>
+              <span>Season 1 scripts, show trailers &amp; TSGU narrative archive</span>
             </div>
-            <span class="tag">Active</span>
+            <span class="tag">Writing</span>
           </li>
           <li class="item">
             <div class="item-info">
-              <strong>Persona Tha Guide</strong>
-              <span>Manifestation #4 • Core Quartet</span>
+              <strong>Social &amp; Creator Content</strong>
+              <span>Short-form clips, reels, captions &amp; rollout calendars</span>
             </div>
-            <span class="tag">Active</span>
+            <span class="tag">Media</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 2: PRODUCTIONS -->
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <h2>Productions &amp; Creative Pipeline</h2>
+          <span class="pill">4</span>
+        </div>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li class="item">
+            <div class="item-info">
+              <strong>Video, Animation &amp; Avatars</strong>
+              <span>DaVinci Resolve • D-ID • Google Flow • AI-animated sequences</span>
+            </div>
+            <span class="tag tag-gold">Video</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Graphic Design &amp; Branding</strong>
+              <span>Canva • Adobe Photoshop Express • Looka • album covers &amp; mascots</span>
+            </div>
+            <span class="tag">Visuals</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Show &amp; Trailer Production</strong>
+              <span>Storyboards, prompt packs, realm visuals &amp; series assembly</span>
+            </div>
+            <span class="tag">Series</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Distribution &amp; Asset QA</strong>
+              <span>Formatting, metadata review &amp; multi-platform publishing prep</span>
+            </div>
+            <span class="tag">Ops</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 3: MUSIC / GALAXY 24 RECORDS -->
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <h2>Music — Galaxy 24 Records</h2>
+          <span class="pill">4</span>
+        </div>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="grid-links">
+          <a class="link-btn" href="https://suno.com/@orionthahunter" target="_blank" rel="noopener">Suno: @orionthahunter</a>
+          <a class="link-btn" href="https://suno.com/@invitingtheory3106" target="_blank" rel="noopener">Suno: @invitingtheory3106</a>
+          <a class="link-btn" href="https://suno.com/@brucecarper453" target="_blank" rel="noopener">Suno: @brucecarper453</a>
+        </div>
+        <ul class="item-list">
+          <li class="item">
+            <div class="item-info">
+              <strong>B.A. Carper / Solo Catalog</strong>
+              <span>Scorpio Season Takeover EP &amp; multi-genre releases (R&amp;B, Hip-Hop, Trap, Pop, Rock, Country, Reggae)</span>
+            </div>
+            <span class="tag tag-gold">Artist</span>
           </li>
           <li class="item">
             <div class="item-info">
               <strong>Angels of Zion (AOZ)</strong>
-              <span>Choir • Gospel / Praise &amp; Worship</span>
+              <span>Choir division • MP3 scanning &amp; tagging (AOZ vs. Gospel / Praise &amp; Worship)</span>
+            </div>
+            <span class="tag">Choir</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Audio Tools &amp; Workflows</strong>
+              <span>Suno • Google Flow • Lyria • beat drops, breakdowns &amp; vocal arrangement SOPs</span>
+            </div>
+            <span class="tag">Audio</span>
+          </li>
+          <li class="item">
+            <div class="item-info">
+              <strong>Tha Sovereign Galaxy Roster</strong>
+              <span>Orion • Vixen • Damien • Persona • Vela~Lyra • Gannon Tha Seeier</span>
             </div>
             <span class="tag">Roster</span>
           </li>
@@ -303,38 +457,11 @@
       </div>
     </div>
 
+    <!-- SECTION 4: WORKSPACE & OPERATIONS -->
     <div class="card">
       <div class="card-header" onclick="toggleCard(this)">
         <div class="card-title">
-          <h2>Studio Operations</h2>
-          <span class="pill">2</span>
-        </div>
-        <span class="toggle-icon">▾</span>
-      </div>
-      <div class="card-body">
-        <ul class="item-list">
-          <li class="item">
-            <div class="item-info">
-              <strong>Audio Distribution</strong>
-              <span>Release pipeline &amp; streaming prep</span>
-            </div>
-            <span class="tag">Ops</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>MP3 Scanning &amp; Auto-Tagging</strong>
-              <span>Track cataloging &amp; AOZ classification</span>
-            </div>
-            <span class="tag">Queue</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-title">
-          <h2>Content &amp; Lore</h2>
+          <h2>Workspace &amp; Studio Admin</h2>
           <span class="pill">3</span>
         </div>
         <span class="toggle-icon">▾</span>
@@ -343,37 +470,43 @@
         <ul class="item-list">
           <li class="item">
             <div class="item-info">
-              <strong>TSGU Narrative Bible</strong>
-              <span>Tha Sovereign Galaxy • Apex Orb</span>
+              <strong>Management Contact</strong>
+              <span>Bcarpermanagement@gmail.com</span>
             </div>
-            <span class="tag">Lore</span>
+            <span class="tag tag-gold">Inbox</span>
           </li>
           <li class="item">
             <div class="item-info">
-              <strong>Creator Workflows</strong>
-              <span>Suno • Google Flow • Lyria</span>
+              <strong>Docs, Trackers &amp; Planning</strong>
+              <span>Google Docs • Google Sheets • Craft Docs • Base44</span>
             </div>
-            <span class="tag">Studio</span>
+            <span class="tag">Tools</span>
           </li>
           <li class="item">
             <div class="item-info">
-              <strong>Brand Publishing</strong>
-              <span>Galaxy 24 Records assets &amp; scripts</span>
+              <strong>AI Production Stack</strong>
+              <span>Gemini • ChatGPT • Claude</span>
             </div>
-            <span class="tag">Media</span>
+            <span class="tag">Stack</span>
           </li>
         </ul>
       </div>
     </div>
 
     <footer>
-      Galaxy 24 Digital Headquarters • All Rights Reserved
+      Galaxy 24 Studios • Content • Productions • Galaxy 24 Records
     </footer>
   </div>
 
   <script>
     function toggleCard(header) {
       header.parentElement.classList.toggle('collapsed');
+    }
+    function expandAll() {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('collapsed'));
+    }
+    function collapseAll() {
+      document.querySelectorAll('.card').forEach(c => c.classList.add('collapsed'));
     }
   </script>
 </body>

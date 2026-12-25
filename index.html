@@ -1,513 +1,1591 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galaxy 24 Studios — Digital Command Center</title>
-  <style>
-    :root {
-      --bg: #050507;
-      --surface: #111115;
-      --surface-hover: #1b1b22;
-      --gold: #FFD700;
-      --gold-dim: rgba(255, 215, 0, 0.14);
-      --orange: #FF6600;
-      --text: #FFFFFF;
-      --muted: #A1A1AA;
-      --border: #27272A;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galaxy 24 Studios</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root{
+--bg:#f7f7f4;
+--card:#ffffff;
+--ink:#242332;
+--muted:#777684;
+--accent:#6556a0;
+--soft:#eeebf7;
+--line:#e5e3e8;
+--gold:#b49a68;
+--dark:#282638;
+}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 24px 16px 56px;
-      line-height: 1.5;
-      min-height: 100vh;
-    }
+*{box-sizing:border-box}
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,
+"Segoe UI",Arial,sans-serif;
+}
 
-    header {
-      text-align: center;
-      padding: 34px 20px;
-      margin-bottom: 24px;
-      background: linear-gradient(145deg, #16161c 0%, #09090b 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      position: relative;
-      overflow: hidden;
-    }
+button,input,textarea,select{
+font:inherit;
+}
 
-    header::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--orange), var(--gold), var(--orange));
-    }
+button{
+cursor:pointer;
+}
 
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: var(--gold-dim);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
+.layout{
+display:grid;
+grid-template-columns:245px 1fr;
+min-height:100vh;
+}
 
-    header h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #FFFFFF;
-    }
+.sidebar{
+background:white;
+border-right:1px solid var(--line);
+padding:25px 16px;
+position:sticky;
+top:0;
+height:100vh;
+}
 
-    header h1 span {
-      color: var(--gold);
-    }
+.brand{
+padding:12px;
+margin-bottom:32px;
+}
 
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 6px;
-    }
+.logo{
+width:52px;
+height:52px;
+border-radius:50%;
+background:var(--dark);
+display:grid;
+place-items:center;
+color:var(--gold);
+font-size:25px;
+margin-bottom:14px;
+}
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
+.brand h2{
+font-size:19px;
+margin:0;
+}
 
-    @media (max-width: 560px) {
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+.brand small{
+color:var(--muted);
+font-size:10px;
+letter-spacing:1px;
+}
 
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
-      text-align: center;
-    }
+nav{
+display:grid;
+gap:6px;
+}
 
-    .stat-box .num {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
+nav button{
+border:0;
+background:transparent;
+padding:13px;
+text-align:left;
+border-radius:9px;
+color:var(--muted);
+}
 
-    .stat-box .label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-top: 2px;
-    }
+nav button.active,
+nav button:hover{
+background:var(--soft);
+color:var(--accent);
+}
 
-    .controls {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-      justify-content: flex-end;
-    }
+main{
+padding:30px;
+width:100%;
+max-width:1500px;
+margin:auto;
+}
 
-    .ctrl-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
 
-    .ctrl-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
+.topbar small{
+color:var(--muted);
+}
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
+.btn{
+background:var(--accent);
+color:white;
+border:0;
+padding:11px 16px;
+border-radius:8px;
+}
 
-    .card-header {
-      padding: 18px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.15s ease;
-    }
+.btn.secondary{
+background:white;
+color:var(--ink);
+border:1px solid var(--line);
+}
 
-    .card-header:hover {
-      background: var(--surface-hover);
-    }
+.btn.danger{
+background:#faeeee;
+color:#a04450;
+}
 
-    .card-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+.hero{
+background:var(--dark);
+color:white;
+border-radius:18px;
+padding:40px;
+position:relative;
+overflow:hidden;
+margin-bottom:22px;
+min-height:300px;
+display:flex;
+align-items:center;
+}
 
-    .card-title h2 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+.hero:before,
+.hero:after{
+content:"";
+position:absolute;
+width:380px;
+height:150px;
+border:1px solid #aaa0c4;
+border-radius:50%;
+right:-70px;
+top:75px;
+transform:rotate(-35deg);
+opacity:.4;
+pointer-events:none;
+}
 
-    .pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--bg);
-      background: var(--gold);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+.hero:after{
+transform:rotate(35deg);
+}
 
-    .toggle-icon {
-      color: var(--gold);
-      font-size: 1.2rem;
-      font-weight: bold;
-      transition: transform 0.2s ease;
-    }
+.hero-content{
+position:relative;
+z-index:1;
+}
 
-    .card.collapsed .toggle-icon {
-      transform: rotate(-90deg);
-    }
+.eyebrow{
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#b9afd7;
+}
 
-    .card-body {
-      padding: 0 20px 20px;
-      border-top: 1px solid var(--border);
-    }
+.hero h1{
+font-size:clamp(34px,5vw,60px);
+line-height:1.05;
+letter-spacing:-2px;
+margin:15px 0;
+}
 
-    .card.collapsed .card-body {
-      display: none;
-    }
+.hero p{
+color:#d3cfdf;
+max-width:450px;
+}
 
-    .item-list {
-      list-style: none;
-      margin-top: 14px;
-      display: grid;
-      gap: 10px;
-    }
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-bottom:22px;
+}
 
-    .item {
-      background: #09090b;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+padding:18px;
+}
 
-    .item-info strong {
-      display: block;
-      font-size: 0.95rem;
-      color: #FFFFFF;
-    }
+.stat small{
+color:var(--muted);
+}
 
-    .item-info span {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+.stat strong{
+display:block;
+font-size:32px;
+margin-top:5px;
+}
 
-    .tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--orange);
-      border: 1px solid rgba(255, 102, 0, 0.45);
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
+.grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(230px,1fr));
+gap:12px;
+}
 
-    .tag-gold {
-      color: var(--gold);
-      border-color: rgba(255, 215, 0, 0.45);
-    }
+.section{
+display:none;
+}
 
-    .grid-links {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
+.section.active{
+display:block;
+}
 
-    .link-btn {
-      display: block;
-      text-decoration: none;
-      background: #09090b;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: #FFFFFF;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: center;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
+h1,h2,h3{
+letter-spacing:-.4px;
+}
 
-    .link-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin:25px 0 15px;
+}
 
-    footer {
-      text-align: center;
-      margin-top: 30px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-  </style>
+.section-title h2{
+margin:0;
+font-size:20px;
+}
+
+.project{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.project h3{
+margin:0;
+font-size:18px;
+}
+
+.project p{
+color:var(--muted);
+font-size:13px;
+margin:0;
+white-space:pre-wrap;
+}
+
+.meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+font-size:11px;
+color:var(--muted);
+}
+
+.badge{
+background:var(--soft);
+color:var(--accent);
+padding:4px 9px;
+border-radius:20px;
+font-size:11px;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin-top:12px;
+}
+
+.actions button{
+border:1px solid var(--line);
+background:white;
+color:var(--ink);
+border-radius:7px;
+padding:8px 11px;
+font-size:12px;
+}
+
+.actions button:hover{
+border-color:var(--accent);
+}
+
+input,select,textarea{
+width:100%;
+border:1px solid var(--line);
+border-radius:8px;
+padding:11px;
+background:white;
+color:var(--ink);
+margin-bottom:10px;
+}
+
+textarea{
+min-height:100px;
+resize:vertical;
+}
+
+input[type=checkbox]{
+width:19px;
+height:19px;
+margin:0;
+accent-color:var(--accent);
+}
+
+.row{
+display:flex;
+align-items:center;
+gap:10px;
+padding:13px 0;
+border-bottom:1px solid var(--line);
+}
+
+.row:last-child{
+border-bottom:0;
+}
+
+.grow{
+flex:1;
+min-width:0;
+overflow-wrap:anywhere;
+}
+
+.muted{
+color:var(--muted);
+font-size:12px;
+}
+
+.done{
+text-decoration:line-through;
+opacity:.5;
+}
+
+details{
+background:white;
+border:1px solid var(--line);
+border-radius:10px;
+margin-bottom:10px;
+overflow:hidden;
+}
+
+summary{
+padding:17px;
+cursor:pointer;
+font-weight:600;
+}
+
+.detail-body{
+padding:18px;
+border-top:1px solid var(--line);
+color:var(--muted);
+}
+
+.tool{
+text-decoration:none;
+color:var(--ink);
+display:block;
+}
+
+.tool:hover{
+border-color:var(--accent);
+}
+
+.tool h3{
+margin:0 0 8px;
+}
+
+.notes{
+min-height:220px;
+}
+
+.notice{
+background:var(--soft);
+color:var(--accent);
+padding:12px;
+border-radius:8px;
+font-size:12px;
+margin:12px 0;
+}
+
+dialog{
+border:0;
+border-radius:14px;
+padding:24px;
+width:min(550px,95%);
+color:var(--ink);
+box-shadow:0 20px 80px #0003;
+}
+
+dialog::backdrop{
+background:#24233288;
+}
+
+.dialog-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.footer{
+margin-top:35px;
+padding-top:15px;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:11px;
+}
+
+@media(max-width:850px){
+.layout{
+display:block;
+}
+
+.sidebar{
+position:sticky;
+height:auto;
+padding:10px;
+z-index:10;
+border-right:0;
+border-bottom:1px solid var(--line);
+}
+
+.brand{
+margin:0;
+padding:5px;
+}
+
+.logo{
+display:none;
+}
+
+.brand h2{
+font-size:15px;
+}
+
+nav{
+display:flex;
+overflow:auto;
+margin-top:8px;
+}
+
+nav button{
+white-space:nowrap;
+font-size:12px;
+padding:10px;
+}
+
+main{
+padding:15px;
+}
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.hero{
+padding:25px;
+min-height:280px;
+}
+
+.topbar small{
+display:none;
+}
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">Ananias Enterprises, Inc.</div>
-      <h1>Galaxy 24 <span>Studios</span></h1>
-      <p>Content • Productions • Music • Publishing • Command Center</p>
-    </header>
 
-    <div class="stats">
-      <div class="stat-box">
-        <div class="num">4</div>
-        <div class="label">Core Sections</div>
-      </div>
-      <div class="stat-box">
-        <div class="num">3</div>
-        <div class="label">Suno Profiles</div>
-      </div>
-      <div class="stat-box">
-        <div class="num">AEI</div>
-        <div class="label">Parent Group</div>
-      </div>
-      <div class="stat-box">
-        <div class="num">LIVE</div>
-        <div class="label">HQ Status</div>
-      </div>
-    </div>
+<div class="layout">
 
-    <div class="controls">
-      <button class="ctrl-btn" onclick="expandAll()">Expand All</button>
-      <button class="ctrl-btn" onclick="collapseAll()">Collapse All</button>
-    </div>
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">G</div>
+<h2>Galaxy 24 Studios</h2>
+<small>ANANIAS ENTERPRISES, INC.</small>
+</div>
 
-    <!-- SECTION 1: CONTENT -->
-    <div class="card">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-title">
-          <h2>Content &amp; Media</h2>
-          <span class="pill">4</span>
-        </div>
-        <span class="toggle-icon">▾</span>
-      </div>
-      <div class="card-body">
-        <ul class="item-list">
-          <li class="item">
-            <div class="item-info">
-              <strong>The Real Recovery Podcast</strong>
-              <span>Hosted by B.A. Carper Jr. • Ep. 1: His Story — The Man Beneath the Survival (Jan 21, 2027)</span>
-            </div>
-            <span class="tag tag-gold">Podcast</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>The Architecture of Mastery</strong>
-              <span>Personal book concept, cover design &amp; publishing pipeline</span>
-            </div>
-            <span class="tag">Book</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Scripts, Bibles &amp; Written IP</strong>
-              <span>Season 1 scripts, show trailers &amp; TSGU narrative archive</span>
-            </div>
-            <span class="tag">Writing</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Social &amp; Creator Content</strong>
-              <span>Short-form clips, reels, captions &amp; rollout calendars</span>
-            </div>
-            <span class="tag">Media</span>
-          </li>
-        </ul>
-      </div>
-    </div>
+<nav>
+<button data-tab="overview" class="active">
+01 — Overview
+</button>
+<button data-tab="content">
+02 — Content
+</button>
+<button data-tab="productions">
+03 — Productions
+</button>
+<button data-tab="music">
+04 — Galaxy 24 Records
+</button>
+<button data-tab="tasks">
+05 — Tasks & MP3
+</button>
+<button data-tab="admin">
+06 — Administration
+</button>
+</nav>
+</aside>
 
-    <!-- SECTION 2: PRODUCTIONS -->
-    <div class="card">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-title">
-          <h2>Productions &amp; Creative Pipeline</h2>
-          <span class="pill">4</span>
-        </div>
-        <span class="toggle-icon">▾</span>
-      </div>
-      <div class="card-body">
-        <ul class="item-list">
-          <li class="item">
-            <div class="item-info">
-              <strong>Video, Animation &amp; Avatars</strong>
-              <span>DaVinci Resolve • D-ID • Google Flow • AI-animated sequences</span>
-            </div>
-            <span class="tag tag-gold">Video</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Graphic Design &amp; Branding</strong>
-              <span>Canva • Adobe Photoshop Express • Looka • album covers &amp; mascots</span>
-            </div>
-            <span class="tag">Visuals</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Show &amp; Trailer Production</strong>
-              <span>Storyboards, prompt packs, realm visuals &amp; series assembly</span>
-            </div>
-            <span class="tag">Series</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Distribution &amp; Asset QA</strong>
-              <span>Formatting, metadata review &amp; multi-platform publishing prep</span>
-            </div>
-            <span class="tag">Ops</span>
-          </li>
-        </ul>
-      </div>
-    </div>
+<main>
 
-    <!-- SECTION 3: MUSIC / GALAXY 24 RECORDS -->
-    <div class="card">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-title">
-          <h2>Music — Galaxy 24 Records</h2>
-          <span class="pill">4</span>
-        </div>
-        <span class="toggle-icon">▾</span>
-      </div>
-      <div class="card-body">
-        <div class="grid-links">
-          <a class="link-btn" href="https://suno.com/@orionthahunter" target="_blank" rel="noopener">Suno: @orionthahunter</a>
-          <a class="link-btn" href="https://suno.com/@invitingtheory3106" target="_blank" rel="noopener">Suno: @invitingtheory3106</a>
-          <a class="link-btn" href="https://suno.com/@brucecarper453" target="_blank" rel="noopener">Suno: @brucecarper453</a>
-        </div>
-        <ul class="item-list">
-          <li class="item">
-            <div class="item-info">
-              <strong>B.A. Carper / Solo Catalog</strong>
-              <span>Scorpio Season Takeover EP &amp; multi-genre releases (R&amp;B, Hip-Hop, Trap, Pop, Rock, Country, Reggae)</span>
-            </div>
-            <span class="tag tag-gold">Artist</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Angels of Zion (AOZ)</strong>
-              <span>Choir division • MP3 scanning &amp; tagging (AOZ vs. Gospel / Praise &amp; Worship)</span>
-            </div>
-            <span class="tag">Choir</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Audio Tools &amp; Workflows</strong>
-              <span>Suno • Google Flow • Lyria • beat drops, breakdowns &amp; vocal arrangement SOPs</span>
-            </div>
-            <span class="tag">Audio</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Tha Sovereign Galaxy Roster</strong>
-              <span>Orion • Vixen • Damien • Persona • Vela~Lyra • Gannon Tha Seeier</span>
-            </div>
-            <span class="tag">Roster</span>
-          </li>
-        </ul>
-      </div>
-    </div>
+<div class="topbar">
+<small>CREATIVE OPERATIONS / STUDIO HQ</small>
+<button class="btn secondary" onclick="exportData()">
+Backup Workspace
+</button>
+</div>
 
-    <!-- SECTION 4: WORKSPACE & OPERATIONS -->
-    <div class="card">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-title">
-          <h2>Workspace &amp; Studio Admin</h2>
-          <span class="pill">3</span>
-        </div>
-        <span class="toggle-icon">▾</span>
-      </div>
-      <div class="card-body">
-        <ul class="item-list">
-          <li class="item">
-            <div class="item-info">
-              <strong>Management Contact</strong>
-              <span>Bcarpermanagement@gmail.com</span>
-            </div>
-            <span class="tag tag-gold">Inbox</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>Docs, Trackers &amp; Planning</strong>
-              <span>Google Docs • Google Sheets • Craft Docs • Base44</span>
-            </div>
-            <span class="tag">Tools</span>
-          </li>
-          <li class="item">
-            <div class="item-info">
-              <strong>AI Production Stack</strong>
-              <span>Gemini • ChatGPT • Claude</span>
-            </div>
-            <span class="tag">Stack</span>
-          </li>
-        </ul>
-      </div>
-    </div>
+<!-- OVERVIEW -->
 
-    <footer>
-      Galaxy 24 Studios • Content • Productions • Galaxy 24 Records
-    </footer>
-  </div>
+<section id="overview" class="section active">
 
-  <script>
-    function toggleCard(header) {
-      header.parentElement.classList.toggle('collapsed');
-    }
-    function expandAll() {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('collapsed'));
-    }
-    function collapseAll() {
-      document.querySelectorAll('.card').forEach(c => c.classList.add('collapsed'));
-    }
-  </script>
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">
+Independent Creative Studio
+</div>
+<h1>Make something<br>that matters.</h1>
+<p>
+The headquarters for your creative
+intellectual property, music,
+storytelling and productions.
+</p>
+<button class="btn" onclick="openProject()">
++ New Project
+</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="card stat">
+<small>Active Projects</small>
+<strong id="activeCount">0</strong>
+</div>
+<div class="card stat">
+<small>Open Tasks</small>
+<strong id="taskCount">0</strong>
+</div>
+<div class="card stat">
+<small>Music Tracks</small>
+<strong id="trackCount">0</strong>
+</div>
+<div class="card stat">
+<small>Completed Tasks</small>
+<strong id="doneCount">0</strong>
+</div>
+</div>
+
+<div class="section-title">
+<h2>Studio Projects</h2>
+<button class="btn" onclick="openProject()">
++ Add Project
+</button>
+</div>
+
+<input id="projectSearch"
+placeholder="Search projects..."
+oninput="renderProjects()">
+
+<div id="projectList" class="grid"></div>
+
+<div class="section-title">
+<h2>Studio Scratchpad</h2>
+</div>
+
+<div class="card">
+<textarea id="notes" class="notes"
+placeholder="Creative ideas, lyrics, concepts, reminders..."
+oninput="state.notes=this.value;save()">
+</textarea>
+<small class="muted">
+Automatically saved in this browser.
+</small>
+</div>
+
+</section>
+
+<!-- CONTENT -->
+
+<section id="content" class="section">
+
+<h1>Content Headquarters</h1>
+<p class="muted">
+Publishing, storytelling and original IP.
+</p>
+
+<details open>
+<summary>The Real Recovery</summary>
+<div class="detail-body">
+<p>Status: Paused</p>
+<p>
+Podcast concepts, episode planning,
+personal storytelling and future
+content development.
+</p>
+</div>
+</details>
+
+<details>
+<summary>The Architecture of Mastery</summary>
+<div class="detail-body">
+<ul>
+<li>Book development</li>
+<li>Chapter planning</li>
+<li>Manuscript editing</li>
+<li>Publishing strategy</li>
+<li>Launch preparation</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>
+Tha Sovereign Galaxy in the Apex Orbit
+</summary>
+<div class="detail-body">
+<ul>
+<li>Universe canon</li>
+<li>Character profiles</li>
+<li>Episode scripts</li>
+<li>Realm development</li>
+<li>Season planning</li>
+<li>Original soundtrack coordination</li>
+</ul>
+<p>
+Preserve established names,
+character heritage, realms and canon.
+</p>
+</div>
+</details>
+
+<details>
+<summary>Social & Editorial</summary>
+<div class="detail-body">
+<ul>
+<li>Content calendar</li>
+<li>Promotional captions</li>
+<li>YouTube descriptions</li>
+<li>Campaign concepts</li>
+<li>Release announcements</li>
+</ul>
+</div>
+</details>
+
+</section>
+
+<!-- PRODUCTIONS -->
+
+<section id="productions" class="section">
+
+<h1>Productions</h1>
+<p class="muted">
+Creative development through final delivery.
+</p>
+
+<div class="grid">
+
+<a class="card tool"
+href="https://www.canva.com"
+target="_blank" rel="noopener">
+<h3>Canva</h3>
+<small>Graphics and visual design</small>
+</a>
+
+<a class="card tool"
+href="https://www.capcut.com"
+target="_blank" rel="noopener">
+<h3>CapCut</h3>
+<small>Video editing</small>
+</a>
+
+<a class="card tool"
+href="https://www.descript.com"
+target="_blank" rel="noopener">
+<h3>Descript</h3>
+<small>Podcast and video production</small>
+</a>
+
+<a class="card tool"
+href="https://www.blackmagicdesign.com/products/davinciresolve"
+target="_blank" rel="noopener">
+<h3>DaVinci Resolve</h3>
+<small>Advanced video finishing</small>
+</a>
+
+</div>
+
+<div class="section-title">
+<h2>Production Workflow</h2>
+</div>
+
+<div class="card">
+<ol>
+<li>Creative brief</li>
+<li>Concept development</li>
+<li>Script and storyboard</li>
+<li>Asset production</li>
+<li>Assembly and editing</li>
+<li>Quality review</li>
+<li>Final approval</li>
+<li>Export and archive</li>
+</ol>
+</div>
+
+<div class="section-title">
+<h2>Quality Control</h2>
+</div>
+
+<div class="card">
+<label class="row">
+<input type="checkbox">
+<div>Brand consistency</div>
+</label>
+<label class="row">
+<input type="checkbox">
+<div>Canon and naming accuracy</div>
+</label>
+<label class="row">
+<input type="checkbox">
+<div>Audio quality</div>
+</label>
+<label class="row">
+<input type="checkbox">
+<div>Visual quality</div>
+</label>
+<label class="row">
+<input type="checkbox">
+<div>Final export reviewed</div>
+</label>
+</div>
+
+</section>
+
+<!-- MUSIC -->
+
+<section id="music" class="section">
+
+<h1>Galaxy 24 Records</h1>
+<p class="muted">
+Original music and audio production.
+</p>
+
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">Record Label Division</div>
+<h1>Sound without<br>boundaries.</h1>
+<p>
+Solo artists, original groups,
+concept albums and cinematic music.
+</p>
+</div>
+</div>
+
+<div class="grid">
+
+<a class="card tool"
+href="https://suno.com"
+target="_blank" rel="noopener">
+<h3>Suno</h3>
+<small>AI music creation</small>
+</a>
+
+<a class="card tool"
+href="https://www.bandlab.com"
+target="_blank" rel="noopener">
+<h3>BandLab</h3>
+<small>Recording and production</small>
+</a>
+
+<a class="card tool"
+href="https://www.audacityteam.org"
+target="_blank" rel="noopener">
+<h3>Audacity</h3>
+<small>Audio editing</small>
+</a>
+
+</div>
+
+<div class="section-title">
+<h2>Artist & Catalog Divisions</h2>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Solo Artists</h3>
+<p class="muted">
+Independent artist development
+and original releases.
+</p>
+</div>
+<div class="card">
+<h3>AOZ</h3>
+<p class="muted">
+Group identity, catalog and
+creative production.
+</p>
+</div>
+<div class="card">
+<h3>TSGU Soundtracks</h3>
+<p class="muted">
+Character themes, realm music,
+episodes and original scores.
+</p>
+</div>
+</div>
+
+<div class="section-title">
+<h2>Audio Workflow</h2>
+</div>
+
+<div class="card">
+<ol>
+<li>Concept and artist identity</li>
+<li>Lyrics and composition</li>
+<li>Music generation or recording</li>
+<li>Arrangement</li>
+<li>Mix and mastering</li>
+<li>Metadata and artwork</li>
+<li>Release preparation</li>
+<li>Archive</li>
+</ol>
+</div>
+
+</section>
+
+<!-- TASKS -->
+
+<section id="tasks" class="section">
+
+<h1>Studio Workspace</h1>
+<p class="muted">
+Tasks, music cataloging and daily operations.
+</p>
+
+<div class="section-title">
+<h2>Task Manager</h2>
+</div>
+
+<div class="card">
+
+<form onsubmit="addTask(event)">
+
+<input id="taskTitle"
+placeholder="Enter a task..."
+required>
+
+<select id="taskPriority">
+<option>Normal</option>
+<option>High</option>
+<option>Low</option>
+</select>
+
+<input id="taskDate" type="date">
+
+<button class="btn" type="submit">
+Add Task
+</button>
+
+</form>
+
+</div>
+
+<div class="card" style="margin-top:12px">
+
+<input id="taskSearch"
+placeholder="Search tasks..."
+oninput="renderTasks()">
+
+<select id="taskFilter"
+onchange="renderTasks()">
+<option value="all">All Tasks</option>
+<option value="open">Open</option>
+<option value="done">Completed</option>
+</select>
+
+<div id="taskList"></div>
+
+</div>
+
+<div class="section-title">
+<h2>MP3 & Track Catalog</h2>
+</div>
+
+<div class="card">
+
+<form onsubmit="addTrack(event)">
+
+<input id="trackTitle"
+placeholder="Track title"
+required>
+
+<input id="trackArtist"
+placeholder="Artist">
+
+<input id="trackAlbum"
+placeholder="Album / Project">
+
+<select id="trackTag">
+<option>Solo</option>
+<option>AOZ</option>
+<option>TSGU</option>
+<option>Soundtrack</option>
+<option>Unreleased</option>
+<option>Released</option>
+<option>Other</option>
+</select>
+
+<input id="trackGenre"
+placeholder="Genre">
+
+<button class="btn" type="submit">
+Save Track
+</button>
+
+</form>
+
+<div class="notice">
+This version catalogs track information.
+It does not modify embedded MP3
+metadata or artwork.
+</div>
+
+</div>
+
+<div class="card" style="margin-top:12px">
+
+<input id="trackSearch"
+placeholder="Search music catalog..."
+oninput="renderTracks()">
+
+<select id="trackFilter"
+onchange="renderTracks()">
+<option value="">All Categories</option>
+<option>Solo</option>
+<option>AOZ</option>
+<option>TSGU</option>
+<option>Soundtrack</option>
+<option>Unreleased</option>
+<option>Released</option>
+<option>Other</option>
+</select>
+
+<div id="trackList"></div>
+
+</div>
+
+</section>
+
+<!-- ADMIN -->
+
+<section id="admin" class="section">
+
+<h1>Administration</h1>
+<p class="muted">
+Corporate information and workspace settings.
+</p>
+
+<div class="card">
+<h3>Galaxy 24 Studios</h3>
+<p class="muted">
+Ananias Enterprises, Inc.
+</p>
+<p>Creative studio and intellectual property division.</p>
+<p class="muted">
+Publishing • Music • Productions •
+Original Entertainment
+</p>
+</div>
+
+<div class="section-title">
+<h2>Workspace Data</h2>
+</div>
+
+<div class="card">
+
+<button class="btn"
+onclick="exportData()">
+Export Backup
+</button>
+
+<button class="btn secondary"
+onclick="document.getElementById('importFile').click()">
+Restore Backup
+</button>
+
+<input id="importFile"
+type="file"
+accept=".json"
+hidden
+onchange="importData(event)">
+
+<div class="notice">
+Your projects, tasks, tracks and notes
+are stored locally in this browser.
+Export backups regularly.
+</div>
+
+</div>
+
+</section>
+
+<div class="footer">
+GALAXY 24 STUDIOS
+<br>
+ANANIAS ENTERPRISES, INC.
+<br>
+<span id="storageStatus"></span>
+</div>
+
+</main>
+</div>
+
+<!-- PROJECT EDITOR -->
+
+<dialog id="projectDialog">
+
+<div class="dialog-head">
+<h2 id="dialogTitle">New Project</h2>
+<button class="btn secondary"
+onclick="closeProject()">×</button>
+</div>
+
+<form onsubmit="saveProject(event)">
+
+<label>Project Name</label>
+<input id="projectName" required>
+
+<label>Division</label>
+<select id="projectDivision">
+<option>Content</option>
+<option>Productions</option>
+<option>Music</option>
+<option>Publishing</option>
+<option>Social</option>
+<option>Administration</option>
+</select>
+
+<label>Status</label>
+<select id="projectStatus">
+<option>Planning</option>
+<option>Active</option>
+<option>Paused</option>
+<option>Completed</option>
+</select>
+
+<label>Project Brief</label>
+<textarea id="projectBrief"></textarea>
+
+<label>Next Steps — One Per Line</label>
+<textarea id="projectSteps"></textarea>
+
+<button class="btn" type="submit">
+Save Project
+</button>
+
+</form>
+
+</dialog>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const key="galaxy24studio_portal_v1";
+
+const seed={
+notes:"",
+tasks:[],
+tracks:[],
+projects:[
+{
+id:"p1",
+name:"The Real Recovery",
+division:"Content",
+status:"Paused",
+brief:"Podcast and personal storytelling.",
+steps:""
+},
+{
+id:"p2",
+name:"The Architecture of Mastery",
+division:"Publishing",
+status:"Planning",
+brief:"Book development and publishing.",
+steps:""
+},
+{
+id:"p3",
+name:"Tha Sovereign Galaxy in the Apex Orbit",
+division:"Content",
+status:"Active",
+brief:"Original animated musical universe.",
+steps:""
+},
+{
+id:"p4",
+name:"Galaxy 24 Records",
+division:"Music",
+status:"Active",
+brief:"Original music and artist development.",
+steps:""
+},
+{
+id:"p5",
+name:"Social & Creative Rollout",
+division:"Social",
+status:"Planning",
+brief:"Promotional content and campaigns.",
+steps:""
+}
+]
+};
+
+let state=JSON.parse(JSON.stringify(seed));
+
+try{
+const saved=localStorage.getItem(key);
+if(saved)state=JSON.parse(saved);
+$("storageStatus").textContent=
+"Local workspace available";
+}catch(e){
+$("storageStatus").textContent=
+"Local saving unavailable";
+}
+
+function save(){
+try{
+localStorage.setItem(key,JSON.stringify(state));
+$("storageStatus").textContent=
+"Changes saved locally";
+}catch(e){
+$("storageStatus").textContent=
+"Unable to save locally";
+}
+}
+
+function uid(){
+return Date.now().toString(36)+
+Math.random().toString(36).slice(2,8);
+}
+
+function element(tag,text,className){
+const e=document.createElement(tag);
+if(text!==undefined)e.textContent=text;
+if(className)e.className=className;
+return e;
+}
+
+function makeButton(label,callback){
+const b=element("button",label);
+b.type="button";
+b.onclick=callback;
+return b;
+}
+
+function showTab(tab){
+document.querySelectorAll(".section")
+.forEach(s=>{
+s.classList.toggle("active",s.id===tab);
+});
+
+document.querySelectorAll("nav button")
+.forEach(b=>{
+b.classList.toggle(
+"active",b.dataset.tab===tab
+);
+});
+
+history.replaceState(null,"","#"+tab);
+window.scrollTo(0,0);
+}
+
+document.querySelectorAll("nav button")
+.forEach(b=>{
+b.onclick=()=>showTab(b.dataset.tab);
+});
+
+let editingProject=null;
+
+function openProject(id=null){
+
+editingProject=id;
+
+const p=state.projects.find(x=>x.id===id);
+
+$("dialogTitle").textContent=
+p?"Edit Project":"New Project";
+
+$("projectName").value=p?.name||"";
+$("projectDivision").value=p?.division||"Content";
+$("projectStatus").value=p?.status||"Planning";
+$("projectBrief").value=p?.brief||"";
+$("projectSteps").value=p?.steps||"";
+
+$("projectDialog").showModal();
+}
+
+function closeProject(){
+$("projectDialog").close();
+}
+
+function saveProject(event){
+
+event.preventDefault();
+
+const p={
+id:editingProject||uid(),
+name:$("projectName").value.trim(),
+division:$("projectDivision").value,
+status:$("projectStatus").value,
+brief:$("projectBrief").value,
+steps:$("projectSteps").value
+};
+
+if(editingProject){
+state.projects=state.projects.map(
+x=>x.id===editingProject?p:x
+);
+}else{
+state.projects.push(p);
+}
+
+save();
+render();
+closeProject();
+}
+
+function renderProjects(){
+
+const list=$("projectList");
+list.replaceChildren();
+
+const q=$("projectSearch").value.toLowerCase();
+
+state.projects.filter(p=>
+[p.name,p.division,p.status,p.brief]
+.join(" ").toLowerCase().includes(q)
+).forEach(p=>{
+
+const card=element("article",undefined,"card project");
+
+const meta=element("div",undefined,"meta");
+meta.append(
+element("span",p.division),
+element("span",p.status,"badge")
+);
+
+card.append(
+meta,
+element("h3",p.name),
+element("p",p.brief||"No brief yet.")
+);
+
+const steps=(p.steps||"").split("\n")
+.map(x=>x.trim()).filter(Boolean);
+
+if(steps.length){
+card.append(
+element("small","Next: "+steps[0],"muted")
+);
+}
+
+const actions=element("div",undefined,"actions");
+
+actions.append(
+makeButton("Open / Edit",()=>openProject(p.id)),
+makeButton("+ Task",()=>{
+if(!steps.length){
+alert("Add next steps to this project first.");
+return;
+}
+state.tasks.push({
+id:uid(),
+title:p.name+": "+steps[0],
+priority:"Normal",
+due:"",
+done:false
+});
+save();
+render();
+}),
+makeButton("Delete",()=>{
+if(confirm("Delete this project?")){
+state.projects=state.projects.filter(
+x=>x.id!==p.id
+);
+save();
+render();
+}
+})
+);
+
+card.append(actions);
+list.append(card);
+
+});
+}
+
+function addTask(event){
+
+event.preventDefault();
+
+state.tasks.push({
+id:uid(),
+title:$("taskTitle").value.trim(),
+priority:$("taskPriority").value,
+due:$("taskDate").value,
+done:false
+});
+
+$("taskTitle").value="";
+$("taskDate").value="";
+
+save();
+render();
+}
+
+function renderTasks(){
+
+const list=$("taskList");
+list.replaceChildren();
+
+const q=$("taskSearch").value.toLowerCase();
+const f=$("taskFilter").value;
+
+state.tasks.filter(t=>
+t.title.toLowerCase().includes(q)&&
+(f==="all"||
+(f==="done"&&t.done)||
+(f==="open"&&!t.done))
+).forEach(t=>{
+
+const row=element("div",undefined,"row");
+
+const check=element("input");
+check.type="checkbox";
+check.checked=t.done;
+
+check.onchange=()=>{
+t.done=check.checked;
+save();
+render();
+};
+
+const info=element(
+"div",undefined,
+"grow"+(t.done?" done":"")
+);
+
+info.append(
+element("strong",t.title),
+element("div",
+t.priority+(t.due?" · Due "+t.due:""),
+"muted")
+);
+
+const edit=makeButton("Edit",()=>{
+
+const value=prompt("Edit task",t.title);
+
+if(value!==null&&value.trim()){
+t.title=value.trim();
+save();
+render();
+}
+
+});
+
+const del=makeButton("×",()=>{
+if(confirm("Delete this task?")){
+state.tasks=state.tasks.filter(
+x=>x.id!==t.id
+);
+save();
+render();
+}
+});
+
+row.append(check,info,edit,del);
+list.append(row);
+
+});
+
+if(!list.children.length){
+list.append(
+element("p","No matching tasks.","muted")
+);
+}
+}
+
+function addTrack(event){
+
+event.preventDefault();
+
+state.tracks.push({
+id:uid(),
+title:$("trackTitle").value.trim(),
+artist:$("trackArtist").value,
+album:$("trackAlbum").value,
+tag:$("trackTag").value,
+genre:$("trackGenre").value
+});
+
+$("trackTitle").value="";
+$("trackArtist").value="";
+$("trackAlbum").value="";
+$("trackGenre").value="";
+
+save();
+render();
+}
+
+function renderTracks(){
+
+const list=$("trackList");
+list.replaceChildren();
+
+const q=$("trackSearch").value.toLowerCase();
+const f=$("trackFilter").value;
+
+state.tracks.filter(t=>
+(!f||t.tag===f)&&
+[t.title,t.artist,t.album,t.tag,t.genre]
+.join(" ").toLowerCase().includes(q)
+).forEach(t=>{
+
+const row=element("div",undefined,"row");
+const info=element("div",undefined,"grow");
+
+info.append(
+element("strong",t.title),
+element("div",
+[t.artist,t.album,t.tag,t.genre]
+.filter(Boolean).join(" · "),
+"muted")
+);
+
+const edit=makeButton("Edit",()=>{
+
+const title=prompt("Track title",t.title);
+
+if(title===null)return;
+
+const artist=prompt("Artist",t.artist);
+
+if(artist===null)return;
+
+t.title=title;
+t.artist=artist;
+
+save();
+render();
+});
+
+const del=makeButton("×",()=>{
+
+if(confirm("Delete this track?")){
+state.tracks=state.tracks.filter(
+x=>x.id!==t.id
+);
+save();
+render();
+}
+
+});
+
+row.append(info,edit,del);
+list.append(row);
+
+});
+
+if(!list.children.length){
+list.append(
+element("p","No matching tracks.","muted")
+);
+}
+}
+
+function render(){
+
+renderProjects();
+renderTasks();
+renderTracks();
+
+$("activeCount").textContent=
+state.projects.filter(
+p=>p.status==="Active"
+).length;
+
+$("taskCount").textContent=
+state.tasks.filter(t=>!t.done).length;
+
+$("doneCount").textContent=
+state.tasks.filter(t=>t.done).length;
+
+$("trackCount").textContent=
+state.tracks.length;
+}
+
+function exportData(){
+
+const blob=new Blob(
+[JSON.stringify(state,null,2)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download="galaxy24-studios-backup.json";
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+async function importData(event){
+
+try{
+
+const file=event.target.files[0];
+
+if(!file)return;
+
+const data=JSON.parse(await file.text());
+
+if(
+!Array.isArray(data.projects)||
+!Array.isArray(data.tasks)||
+!Array.isArray(data.tracks)||
+typeof data.notes!=="string"
+){
+throw Error("Invalid backup");
+}
+
+if(!confirm(
+"Replace your current workspace?"
+))return;
+
+state=data;
+$("notes").value=state.notes;
+
+save();
+render();
+
+alert("Workspace restored.");
+
+}catch(e){
+alert("Unable to restore this backup.");
+}
+
+event.target.value="";
+}
+
+$("notes").value=state.notes;
+
+render();
+
+const initialTab=location.hash.slice(1);
+
+if($(initialTab)&&
+$(initialTab).classList.contains("section")){
+showTab(initialTab);
+}
+
+</script>
+
 </body>
 </html>
